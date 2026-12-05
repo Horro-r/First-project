@@ -1,15 +1,18 @@
 extends CharacterBody2D
-@onready var sprite = $AnimatedSprite2D # Ссылка на картинку 
+@onready var sprite = $AnimatedSprite2D #ссылка на картинку 
 
 @export var speed: float = 30.0
 @export var damage: int = 10 # Сколько урона наносит
-var player: Node2D
-var can_attack: bool = true # Переменная для кулдауна (КД)
+@export var max_hp: int = 3
 
+var player: Node2D
+var can_attack: bool = true # Переменная для КД
+var current_hp: int
 
 func _ready():
+	current_hp = max_hp
 	player = get_tree().get_first_node_in_group("player")
-	# Подключаем сигнал касания игрока
+	# сигнал касания игрока
 	$Hitbox.body_entered.connect(_on_hitbox_body_entered)
 
 func _physics_process(delta):
@@ -17,7 +20,7 @@ func _physics_process(delta):
 		var direction = (player.global_position - global_position).normalized()
 		velocity = direction * speed
 		move_and_slide()
-		
+		#вправо
 		if velocity.x > 0:
 			sprite.play("walk_right")
 		# Если движемся влево
@@ -35,4 +38,6 @@ func _on_hitbox_body_entered(body):
 		can_attack = true
 
 func take_damage():
-	queue_free() # Слайм умирает, когда в него попадает пуля
+	current_hp -= 1
+	if current_hp <= 0:
+		queue_free() # Слайм умирает, только когда у него кончается здоровье
