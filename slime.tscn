@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://blax7mi4ucljw"]
 
 [ext_resource type="Script" uid="uid://m57uiomb1yhe" path="res://scenes/slime.gd" id="1_4l1t8"]
+[ext_resource type="Texture2D" uid="uid://djevcssvvhnmh" path="res://scenes/sprites/shadow_.png" id="2_jayke"]
 [ext_resource type="Texture2D" uid="uid://c5tmrot50s5pi" path="res://scenes/sprites/slime_left.png" id="2_ppcr1"]
 [ext_resource type="Texture2D" uid="uid://cls5iysxpd57g" path="res://scenes/sprites/slime.png" id="3_jayke"]
 
@@ -149,8 +150,14 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_1ec32"]
 radius = 9.0
 
-[node name="slime" type="CharacterBody2D" unique_id=921964983 groups=["enemy"]]
+[node name="slime2" type="CharacterBody2D" unique_id=921964983 groups=["enemy"]]
 script = ExtResource("1_4l1t8")
+
+[node name="shadow" type="Sprite2D" parent="." unique_id=725857318]
+modulate = Color(1, 1, 1, 0.23529412)
+position = Vector2(0, 9)
+scale = Vector2(0.9, 0.5)
+texture = ExtResource("2_jayke")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=26274333]
 shape = SubResource("CircleShape2D_xbb2s")
