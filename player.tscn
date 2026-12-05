@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://khx1q10ks7x3" path="res://scenes/player.gd" id="1_i3pqv"]
 [ext_resource type="PackedScene" uid="uid://c5ipgv3iqb186" path="res://scenes/Bullet.tscn" id="2_hqtel"]
+[ext_resource type="Texture2D" uid="uid://b6je74rj0ryo5" path="res://scenes/sprites/shadow_player.png" id="3_hqtel"]
 [ext_resource type="Texture2D" uid="uid://cxlftegkpq2tb" path="res://scenes/sprites/Basic Charakter Spritesheet.png" id="3_sweqy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i3pqv"]
@@ -146,6 +147,12 @@ animations = [{
 motion_mode = 1
 script = ExtResource("1_i3pqv")
 bullet_scene = ExtResource("2_hqtel")
+
+[node name="shadow" type="Sprite2D" parent="." unique_id=1195607753]
+modulate = Color(1, 1, 1, 0.23529412)
+position = Vector2(0, 8)
+scale = Vector2(0.6, 0.5)
+texture = ExtResource("3_hqtel")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=157536174]
 position = Vector2(0, -0.5)
