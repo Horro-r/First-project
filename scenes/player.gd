@@ -62,10 +62,11 @@ func shoot():
 
 func take_damage(amount: int):
 	hp -= amount
-	print("Игрок получил урон! Осталось ХП: ", hp)
+	print("Игрок получил урон, Осталось ХП: ", hp) #для моей проверки в консоле
 	if hp <= 0:
 		print("Игрок умер!")
 		# Тут потом сделаю экран смерти
+		get_tree().reload_current_scene()
 
 
 
