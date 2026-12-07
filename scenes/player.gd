@@ -1,6 +1,7 @@
 extends CharacterBody2D
 signal player_died
 @onready var anim = $AnimatedSprite2D
+@onready var hp_bar = $HealthBar
 
 @export var bullet_scene: PackedScene
 @export var fire_rate: float = 1.0 
@@ -42,7 +43,10 @@ func _physics_process(_delta: float) -> void:
 		# Если игрок стоит на месте
 		anim.stop() 
 
-
+func _ready():
+	hp_bar.max_value = hp
+	hp_bar.value = hp
+	
 func shoot():
 	var enemies = get_tree().get_nodes_in_group("enemy")
 	if enemies.is_empty():
@@ -63,9 +67,11 @@ func shoot():
 
 func take_damage(amount: int):
 	hp -= amount
+	hp_bar.value = hp 
 	print("Игрок получил урон, Осталось ХП: ", hp) #для моей проверки в консоле
 	if hp <= 0:
 		player_died.emit()
+
 
 
 
