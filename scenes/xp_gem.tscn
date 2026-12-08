@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b0knja5eh88u8"]
+
+[ext_resource type="Script" uid="uid://bkuh6fvyy5lke" path="res://objects/xp_gem.gd" id="1_srbn3"]
+[ext_resource type="Texture2D" uid="uid://cnx6gbrktqhvc" path="res://objects/XPgem.png" id="2_srbn3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xbb2s"]
+size = Vector2(16.896551, 16.89655)
+
+[node name="Area2D" type="Area2D" unique_id=1525469134]
+script = ExtResource("1_srbn3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1943267198]
+position = Vector2(0.2250001, 0.22500002)
+scale = Vector2(0.14500001, 0.14500001)
+shape = SubResource("RectangleShape2D_xbb2s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=442245076]
+position = Vector2(1.4901161e-08, 1.4901161e-08)
+scale = Vector2(0.14499998, 0.14499998)
+texture = ExtResource("2_srbn3")
