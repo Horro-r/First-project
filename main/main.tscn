@@ -1,0 +1,214 @@
+[gd_scene format=3 uid="uid://bgxc2a5a1wasx"]
+
+[ext_resource type="Script" uid="uid://f3the1sx1nqh" path="res://main/main.gd" id="1_4dugh"]
+[ext_resource type="PackedScene" uid="uid://blax7mi4ucljw" path="res://enemies/slime.tscn" id="2_67ri8"]
+[ext_resource type="PackedScene" uid="uid://c1cw785gjvmdt" path="res://enemies/violet_slime.tscn" id="3_grrlh"]
+[ext_resource type="PackedScene" uid="uid://kyxg0c8ubo3w" path="res://enemies/yellow_slime.tscn" id="4_0i4oc"]
+[ext_resource type="Texture2D" uid="uid://bhr6geguhnpiv" path="res://assets/grass_var2.png" id="5_bsumw"]
+[ext_resource type="PackedScene" uid="uid://5sgy0k2htp7b" path="res://player/player.tscn" id="6_fwcvl"]
+[ext_resource type="FontFile" uid="uid://1vwuy6dpxjws" path="res://assets/ShoptronicSP Basic.otf" id="7_na0o7"]
+
+[node name="main" type="Node2D" unique_id=54135413]
+y_sort_enabled = true
+script = ExtResource("1_4dugh")
+slime_scenes = Array[PackedScene]([ExtResource("2_67ri8"), ExtResource("2_67ri8"), ExtResource("3_grrlh"), ExtResource("3_grrlh"), ExtResource("2_67ri8"), ExtResource("4_0i4oc")])
+
+[node name="grass" type="Sprite2D" parent="." unique_id=1624477112]
+z_index = -1
+texture_repeat = 2
+texture = ExtResource("5_bsumw")
+region_enabled = true
+region_rect = Rect2(-50000, -50000, 100000, 100000)
+
+[node name="Timer" type="Timer" parent="." unique_id=1152889854]
+wait_time = 2.0
+autostart = true
+
+[node name="Node2D" parent="." unique_id=1967625576 instance=ExtResource("6_fwcvl")]
+position = Vector2(335, 204)
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=987303590]
+process_mode = 3
+
+[node name="GameOverMenu" type="Control" parent="UILayer" unique_id=1732687589]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="UILayer/GameOverMenu" unique_id=1697612719]
+modulate = Color(0.63529414, 0.2, 0.22352941, 0.7529412)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UILayer/GameOverMenu" unique_id=484398610]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -33.0
+offset_right = 75.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UILayer/GameOverMenu/VBoxContainer" unique_id=714198553]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_na0o7")
+theme_override_font_sizes/font_size = 27
+text = "ВЫ ПОГИБЛИ"
+
+[node name="Button" type="Button" parent="UILayer/GameOverMenu/VBoxContainer" unique_id=575873564]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5219067, 0.96140283, 0.3357411, 1)
+theme_override_fonts/font = ExtResource("7_na0o7")
+theme_override_font_sizes/font_size = 20
+text = "НАЧАТЬ ЗАНОВО"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="UILayer" unique_id=1547185967]
+
+[node name="PauseMenu" type="Control" parent="UILayer" unique_id=213849405]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect2" type="ColorRect" parent="UILayer/PauseMenu" unique_id=1487511391]
+modulate = Color(0.63529414, 0.2, 0.22352941, 0.7529412)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 634.0
+offset_bottom = 345.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(3.694517e-07, 0.6817654, 0.26989105, 0.41960785)
+
+[node name="continue" type="Button" parent="UILayer/PauseMenu" unique_id=195887608]
+layout_mode = 0
+offset_left = 245.0
+offset_top = 147.0
+offset_right = 390.0
+offset_bottom = 178.0
+theme_override_colors/font_color = Color(0.5219067, 0.96140283, 0.3357411, 1)
+theme_override_fonts/font = ExtResource("7_na0o7")
+theme_override_font_sizes/font_size = 20
+text = "Продолжить"
+
+[node name="restart" type="Button" parent="UILayer/PauseMenu" unique_id=183596271]
+layout_mode = 0
+offset_left = 245.0
+offset_top = 109.0
+offset_right = 390.0
+offset_bottom = 140.0
+theme_override_colors/font_color = Color(0.5219067, 0.96140283, 0.3357411, 1)
+theme_override_fonts/font = ExtResource("7_na0o7")
+theme_override_font_sizes/font_size = 20
+text = "Рестарт "
+
+[node name="quit" type="Button" parent="UILayer/PauseMenu" unique_id=695988847]
+layout_mode = 0
+offset_left = 245.0
+offset_top = 188.0
+offset_right = 390.0
+offset_bottom = 219.0
+theme_override_colors/font_color = Color(0.5219067, 0.96140283, 0.3357411, 1)
+theme_override_fonts/font = ExtResource("7_na0o7")
+theme_override_font_sizes/font_size = 20
+text = "Выйти"
+
+[node name="UpgradeMenu" type="Control" parent="UILayer" unique_id=12650112]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="UILayer/UpgradeMenu" unique_id=1531881851]
+layout_mode = 0
+offset_right = 642.0
+offset_bottom = 364.0
+color = Color(0.23137255, 0.25490198, 0.6156863, 0.4862745)
+
+[node name="Label2" type="Label" parent="UILayer/UpgradeMenu" unique_id=1372115444]
+layout_mode = 0
+offset_left = 204.5
+offset_top = 33.865
+offset_right = 435.5
+offset_bottom = 55.865017
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("7_na0o7")
+theme_override_font_sizes/font_size = 22
+text = "Уровень повышен!"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UILayer/UpgradeMenu" unique_id=1914053760]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -322.5
+offset_top = -183.0
+offset_right = 322.5
+offset_bottom = 183.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UILayer/UpgradeMenu/VBoxContainer" unique_id=810323909]
+custom_minimum_size = Vector2(0, 16.87)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="card1" type="Button" parent="UILayer/UpgradeMenu/VBoxContainer/HBoxContainer" unique_id=356931084]
+custom_minimum_size = Vector2(100, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="card2" type="Button" parent="UILayer/UpgradeMenu/VBoxContainer/HBoxContainer" unique_id=30122244]
+custom_minimum_size = Vector2(100, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="card3" type="Button" parent="UILayer/UpgradeMenu/VBoxContainer/HBoxContainer" unique_id=411297110]
+custom_minimum_size = Vector2(100, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[connection signal="button_down" from="UILayer/GameOverMenu/VBoxContainer/Button" to="." method="_on_button_button_down"]
+[connection signal="pressed" from="UILayer/GameOverMenu/VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="button_down" from="UILayer/PauseMenu/continue" to="." method="_on_button_button_down"]
+[connection signal="pressed" from="UILayer/PauseMenu/continue" to="." method="_on_continue_pressed"]
+[connection signal="button_down" from="UILayer/PauseMenu/restart" to="." method="_on_button_button_down"]
+[connection signal="pressed" from="UILayer/PauseMenu/restart" to="." method="_on_restart_pressed"]
+[connection signal="button_down" from="UILayer/PauseMenu/quit" to="." method="_on_button_button_down"]
+[connection signal="pressed" from="UILayer/PauseMenu/quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="UILayer/UpgradeMenu/VBoxContainer/HBoxContainer/card1" to="." method="_on_card_1_pressed"]
+[connection signal="pressed" from="UILayer/UpgradeMenu/VBoxContainer/HBoxContainer/card2" to="." method="_on_card_2_pressed"]
+[connection signal="pressed" from="UILayer/UpgradeMenu/VBoxContainer/HBoxContainer/card3" to="." method="_on_card_3_pressed"]
