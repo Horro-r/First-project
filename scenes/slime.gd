@@ -10,6 +10,8 @@ var can_attack: bool = true # Переменная для КД
 var current_hp: int
 
 func _ready():
+	add_to_group("enemies")
+
 	current_hp = max_hp
 	player = get_tree().get_first_node_in_group("player")
 	# сигнал касания игрока
@@ -26,7 +28,7 @@ func _physics_process(delta):
 		# Если движемся влево
 		elif velocity.x < 0:
 			sprite.play("walk_left")
-		
+
 
 func _on_hitbox_body_entered(body):
 	if body.is_in_group("player") and can_attack:
