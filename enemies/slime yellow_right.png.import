@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ht4o74ajlgry"
-path="res://.godot/imported/slime yellow.png-91c6763ba4be56f2441ef81eda0da399.ctex"
+uid="uid://cm0twojd4h4gg"
+path="res://.godot/imported/slime yellow_right.png-2b47ca2104476f838c8853f02f52a6ef.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/sprites/slime yellow.png"
-dest_files=["res://.godot/imported/slime yellow.png-91c6763ba4be56f2441ef81eda0da399.ctex"]
+source_file="res://enemies/slime yellow_right.png"
+dest_files=["res://.godot/imported/slime yellow_right.png-2b47ca2104476f838c8853f02f52a6ef.ctex"]
 
 [params]
 

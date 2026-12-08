@@ -1,6 +1,6 @@
 extends Area2D
 
-@export var speed: float = 300.0 #Скорость полета пули
+@export var speed: float = 100.0 #Скорость полета пули
 var direction: Vector2 = Vector2.ZERO #Куда летит
 
 func _ready(): #(чтобы не путаться с кнопками)

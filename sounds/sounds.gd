@@ -28,7 +28,7 @@ func _ready():
 
 	
 	ambient = _player("res://sounds/ambient_.ogg")
-	ambient.volume_db = -6.0             # 0 = полная громкость
+	ambient.volume_db = -3.0             # 0 = полная громкость
 	ambient.stream.set("loop", true)     # зацикливание для ogg/mp3
 	ambient.stream.set("loop_mode", 1)   # зацикливание для wav
 	ambient.play()

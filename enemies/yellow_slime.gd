@@ -2,16 +2,21 @@ extends CharacterBody2D
 @onready var sprite = $AnimatedSprite2D #ссылка на картинку 
 
 @export var speed: float = 30.0
-@export var damage: int = 10 # Сколько урона наносит
-@export var max_hp: int = 3
+@export var damage: int = 15 # Сколько урона наносит
+@export var max_hp: int = 2
+@export var xp_gem_scene: PackedScene
 
 var player: Node2D
 var can_attack: bool = true # Переменная для КД
 var current_hp: int
 
 func _ready():
-	add_to_group("enemies")
-
+	var t := Timer.new()
+	t.wait_time = 1	        # раз в 0.7 сек прыжок
+	t.autostart = true
+	t.timeout.connect(Sounds.jump.play)   # напрямую, без функций-обработчиков
+	add_child(t)
+	
 	current_hp = max_hp
 	player = get_tree().get_first_node_in_group("player")
 	# сигнал касания игрока
@@ -34,7 +39,7 @@ func _on_hitbox_body_entered(body):
 	if body.is_in_group("player") and can_attack:
 		body.take_damage(damage) # Бьем игрока
 		can_attack = false       # Отключить возможность бить
-	
+
 		# 1 сек и разрешение бить
 		await get_tree().create_timer(1.0).timeout 
 		can_attack = true
@@ -42,4 +47,9 @@ func _on_hitbox_body_entered(body):
 func take_damage():
 	current_hp -= 1
 	if current_hp <= 0:
-		queue_free() # Слайм умирает, только когда у него кончается здоровье
+		# Спавним кристалл на месте смерти
+		if xp_gem_scene:
+			var gem = xp_gem_scene.instantiate()
+			gem.global_position = global_position
+			get_tree().current_scene.call_deferred("add_child", gem)
+		call_deferred("queue_free")

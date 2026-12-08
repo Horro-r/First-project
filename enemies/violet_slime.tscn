@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://c1cw785gjvmdt"]
 
-[ext_resource type="Script" uid="uid://m57uiomb1yhe" path="res://scenes/slime.gd" id="1_1hq06"]
-[ext_resource type="Texture2D" uid="uid://c3nyo0vqlbbff" path="res://scenes/sprites/slime violet_left.png" id="2_1hq06"]
-[ext_resource type="Texture2D" uid="uid://djevcssvvhnmh" path="res://scenes/sprites/shadow_.png" id="2_jyftt"]
-[ext_resource type="Texture2D" uid="uid://b6dr6r3y1xv3u" path="res://scenes/sprites/slime violet.png" id="3_jyftt"]
+[ext_resource type="Script" uid="uid://m57uiomb1yhe" path="res://enemies/slime.gd" id="1_1hq06"]
+[ext_resource type="Texture2D" uid="uid://c3nyo0vqlbbff" path="res://enemies/slime violet_left.png" id="2_1hq06"]
+[ext_resource type="Texture2D" uid="uid://djevcssvvhnmh" path="res://enemies/shadow_.png" id="2_jyftt"]
+[ext_resource type="PackedScene" uid="uid://b0knja5eh88u8" path="res://scenes/xp_gem.tscn" id="2_xr2la"]
+[ext_resource type="Texture2D" uid="uid://b6dr6r3y1xv3u" path="res://enemies/slime violet.png" id="3_jyftt"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xbb2s"]
 radius = 9.0
@@ -150,8 +151,9 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_1ec32"]
 radius = 9.0
 
-[node name="slime" type="CharacterBody2D" unique_id=921964983 groups=["enemy"]]
+[node name="slime2" type="CharacterBody2D" unique_id=921964983 groups=["enemy"]]
 script = ExtResource("1_1hq06")
+xp_gem_scene = ExtResource("2_xr2la")
 
 [node name="shadow" type="Sprite2D" parent="." unique_id=935129563]
 modulate = Color(1, 1, 1, 0.23529412)

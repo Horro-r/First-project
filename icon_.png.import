@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5tmrot50s5pi"
-path="res://.godot/imported/slime_left.png-705aaf3511d53ea292b25e2c6f07194a.ctex"
+uid="uid://ixvgo3ajlr8b"
+path="res://.godot/imported/icon_.png-7fb3c036e7291964fbf3e33632f8dcae.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/sprites/slime_left.png"
-dest_files=["res://.godot/imported/slime_left.png-705aaf3511d53ea292b25e2c6f07194a.ctex"]
+source_file="res://icon_.png"
+dest_files=["res://.godot/imported/icon_.png-7fb3c036e7291964fbf3e33632f8dcae.ctex"]
 
 [params]
 

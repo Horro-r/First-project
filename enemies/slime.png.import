@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://djevcssvvhnmh"
-path="res://.godot/imported/shadow_.png-947eea645d86a24b046710b02cb0b4f1.ctex"
+uid="uid://cls5iysxpd57g"
+path="res://.godot/imported/slime.png-87ac19e2350140c608d8dacc28620ea9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/sprites/shadow_.png"
-dest_files=["res://.godot/imported/shadow_.png-947eea645d86a24b046710b02cb0b4f1.ctex"]
+source_file="res://enemies/slime.png"
+dest_files=["res://.godot/imported/slime.png-87ac19e2350140c608d8dacc28620ea9.ctex"]
 
 [params]
 

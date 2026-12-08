@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b6dr6r3y1xv3u"
-path="res://.godot/imported/slime violet.png-14626675d0f4657e6ec450e41eda4a45.ctex"
+uid="uid://djevcssvvhnmh"
+path="res://.godot/imported/shadow_.png-cb062763ee6ec81059becb8687518396.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/sprites/slime violet.png"
-dest_files=["res://.godot/imported/slime violet.png-14626675d0f4657e6ec450e41eda4a45.ctex"]
+source_file="res://enemies/shadow_.png"
+dest_files=["res://.godot/imported/shadow_.png-cb062763ee6ec81059becb8687518396.ctex"]
 
 [params]
 
