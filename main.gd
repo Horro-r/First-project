@@ -6,7 +6,10 @@ extends Node2D
 @onready var timer = $Timer
 @onready var game_over_menu = $UILayer/GameOverMenu
 
+
 func _ready():
+	for b in find_children("*", "Button", true, false):
+		b.pressed.connect(Sounds.click.play)
 	#сигнал таймера 
 	timer.timeout.connect(_on_timer_timeout)
 	player.player_died.connect(_on_player_died)
@@ -37,15 +40,14 @@ func _input(event):
 func _on_button_pressed() -> void:
 	get_tree().paused = false #снимаем паузу 
 	get_tree().reload_current_scene() #перезапускаем 
-	
+
 func _on_continue_pressed() -> void:
 	get_tree().paused = false
 	$UILayer/PauseMenu.visible = false
-	
+
 func _on_restart_pressed() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
-	
+
 func _on_quit_pressed() -> void:
 	get_tree().quit()
-	
