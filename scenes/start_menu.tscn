@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://bkxs1tctubsal"]
+
+[ext_resource type="FontFile" uid="uid://1vwuy6dpxjws" path="res://assets/ShoptronicSP Basic.otf" id="1_ouf4f"]
+[ext_resource type="Script" uid="uid://duxro5awlgxvc" path="res://main/start_menu.gd" id="1_thu50"]
+[ext_resource type="Texture2D" uid="uid://c4bhtiyyep67t" path="res://assets/background_menu.jpg" id="2_m7x51"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m7x51"]
+bg_color = Color(0.20392157, 0.28235295, 0.09411765, 0.5921569)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="StartMenu" type="Control" unique_id=843453414]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 22.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_thu50")
+
+[node name="Label" type="Label" parent="." unique_id=1400060122]
+top_level = true
+light_mask = 5
+layout_mode = 0
+offset_left = 166.685
+offset_top = 85.0
+offset_right = 500.68542
+offset_bottom = 162.99991
+theme_override_colors/font_color = Color(0, 0.36218256, 0.6558428, 1)
+theme_override_fonts/font = ExtResource("1_ouf4f")
+theme_override_font_sizes/font_size = 60
+text = "Purrvivors"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1684128374]
+layout_mode = 0
+offset_right = 645.0
+offset_bottom = 363.0
+mouse_filter = 2
+texture = ExtResource("2_m7x51")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1371042806]
+layout_mode = 0
+offset_right = 93.0
+offset_bottom = 20.0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=367291671]
+visible = false
+layout_mode = 0
+offset_right = 643.0
+offset_bottom = 368.0
+color = Color(0.078431375, 0.14509805, 0.14117648, 0.46666667)
+
+[node name="Button" type="Button" parent="." unique_id=344792506]
+layout_mode = 0
+offset_left = 194.0
+offset_top = 179.0
+offset_right = 453.0
+offset_bottom = 225.0
+theme_override_fonts/font = ExtResource("1_ouf4f")
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_m7x51")
+text = "Начать Игру"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
