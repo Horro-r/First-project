@@ -1,5 +1,6 @@
 extends CharacterBody2D
 signal player_died
+
 @onready var anim = $AnimatedSprite2D
 @onready var hp_bar = $HealthBar
 
@@ -8,13 +9,20 @@ signal player_died
 var shoot_timer: float = 0.0
 var hp: int = 100 
 
-const SPEED = 60.0
+var SPEED = 60.0
 const JUMP_VELOCITY = -400.0
+
+
+func _ready():
+	add_to_group("player")
+	hp_bar.max_value = hp
+	hp_bar.value = hp
+
 
 func _physics_process(_delta: float) -> void:
 	# Получаем направление сразу с нормализацией (для WASD)
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-		
+
 	# Задаем скорость и двигаем
 	velocity = direction * SPEED
 	move_and_slide()
@@ -43,21 +51,17 @@ func _physics_process(_delta: float) -> void:
 		# Если игрок стоит на месте
 		anim.stop() 
 
-func _ready():
-	hp_bar.max_value = hp
-	hp_bar.value = hp
-	
 func shoot():
 	var enemies = get_tree().get_nodes_in_group("enemy")
 	if enemies.is_empty():
 		return 
-	
+
 	#поиск ближайшего врага
 	var closest_enemy = enemies[0]
 	for e in enemies:
 		if global_position.distance_to(e.global_position) < global_position.distance_to(closest_enemy.global_position):
 			closest_enemy = e
-			
+
 	# создание пули
 	var bullet = bullet_scene.instantiate()
 	bullet.global_position = global_position
@@ -71,8 +75,3 @@ func take_damage(amount: int):
 	print("Игрок получил урон, Осталось ХП: ", hp) #для моей проверки в консоле
 	if hp <= 0:
 		player_died.emit()
-
-
-
-
-	

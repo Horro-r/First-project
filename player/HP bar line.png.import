@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cxlftegkpq2tb"
-path="res://.godot/imported/Basic Charakter Spritesheet.png-d1ab57d720b0f78df53ab44edd0a309d.ctex"
+uid="uid://bfwh6dagpsqke"
+path="res://.godot/imported/HP bar line.png-699f873360030729c0546a2011bdac70.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/sprites/Basic Charakter Spritesheet.png"
-dest_files=["res://.godot/imported/Basic Charakter Spritesheet.png-d1ab57d720b0f78df53ab44edd0a309d.ctex"]
+source_file="res://player/HP bar line.png"
+dest_files=["res://.godot/imported/HP bar line.png-699f873360030729c0546a2011bdac70.ctex"]
 
 [params]
 

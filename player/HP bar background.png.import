@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b6je74rj0ryo5"
-path="res://.godot/imported/shadow_player.png-2bf4f5f1872f8f04d646b0b3c4342e17.ctex"
+uid="uid://c0dfm6ekmiia5"
+path="res://.godot/imported/HP bar background.png-8544cafcbb12e3053f277d978bbb2678.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/sprites/shadow_player.png"
-dest_files=["res://.godot/imported/shadow_player.png-2bf4f5f1872f8f04d646b0b3c4342e17.ctex"]
+source_file="res://player/HP bar background.png"
+dest_files=["res://.godot/imported/HP bar background.png-8544cafcbb12e3053f277d978bbb2678.ctex"]
 
 [params]
 
