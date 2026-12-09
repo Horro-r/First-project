@@ -73,3 +73,5 @@
 - Движок: Godot Engine 4.2+
 - Платформа: Windows (64-bit)
 - Исходный код проекта доступен в этом репозитории
+
+Ссылка на видео: https://drive.google.com/file/d/11wEMotcMajpcqd1jU6CpPZYq28evvLj_/view?usp=drive_link
