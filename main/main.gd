@@ -25,6 +25,7 @@ func _ready():
 	#сигнал таймера 
 	timer.timeout.connect(_on_timer_timeout)
 	player.player_died.connect(_on_player_died)
+	$UILayer/SettingsMenu.visible = false
 
 func _on_player_died():
 	game_over_menu.visible = true #экран
@@ -64,6 +65,11 @@ func _on_restart_pressed() -> void:
 func _on_quit_pressed() -> void:
 	get_tree().quit()
 
+func _on_settings_button_pressed() -> void:
+	$UILayer/PauseMenu.visible = false
+	$UILayer/SettingsMenu.visible = true
+	
+
 
 # вызывается кристаллом
 func add_xp(amount: int):
@@ -89,8 +95,6 @@ func show_upgrades():
 	$UILayer/UpgradeMenu/VBoxContainer/HBoxContainer/card1.text = upgrades[0]["name"]
 	$UILayer/UpgradeMenu/VBoxContainer/HBoxContainer/card2.text = upgrades[1]["name"]
 	$UILayer/UpgradeMenu/VBoxContainer/HBoxContainer/card3.text = upgrades[2]["name"]
-
-
 
 
 func _on_card_1_pressed() -> void:

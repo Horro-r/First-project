@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://bhr6geguhnpiv" path="res://assets/grass_var2.png" id="5_bsumw"]
 [ext_resource type="PackedScene" uid="uid://5sgy0k2htp7b" path="res://player/player.tscn" id="6_fwcvl"]
 [ext_resource type="FontFile" uid="uid://1vwuy6dpxjws" path="res://assets/ShoptronicSP Basic.otf" id="7_na0o7"]
+[ext_resource type="PackedScene" uid="uid://c313yjljcilds" path="res://scenes/SettingsMenu.tscn.tscn" id="8_67ri8"]
+[ext_resource type="Texture2D" uid="uid://cfb257cd682sq" path="res://assets/icon_sttings_.png" id="8_grrlh"]
 
 [node name="main" type="Node2D" unique_id=54135413]
 y_sort_enabled = true
@@ -82,9 +84,11 @@ text = "НАЧАТЬ ЗАНОВО"
 process_mode = 3
 visible = false
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="ColorRect2" type="ColorRect" parent="UILayer/PauseMenu" unique_id=1487511391]
 modulate = Color(0.63529414, 0.2, 0.22352941, 0.7529412)
@@ -92,11 +96,11 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 634.0
-offset_bottom = 345.0
+offset_right = 18.0
+offset_bottom = 8.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(3.694517e-07, 0.6817654, 0.26989105, 0.41960785)
+color = Color(3.008172e-08, 0.23814762, 0.12350691, 0.41960785)
 
 [node name="continue" type="Button" parent="UILayer/PauseMenu" unique_id=195887608]
 layout_mode = 0
@@ -130,6 +134,15 @@ theme_override_colors/font_color = Color(0.5219067, 0.96140283, 0.3357411, 1)
 theme_override_fonts/font = ExtResource("7_na0o7")
 theme_override_font_sizes/font_size = 20
 text = "Выйти"
+
+[node name="SettingsButton" type="TextureButton" parent="UILayer/PauseMenu" unique_id=1995103206]
+layout_mode = 0
+offset_left = 9.999999
+offset_top = 8.999999
+offset_right = 522.0
+offset_bottom = 521.0
+scale = Vector2(0.085, 0.085)
+texture_normal = ExtResource("8_grrlh")
 
 [node name="UpgradeMenu" type="Control" parent="UILayer" unique_id=12650112]
 process_mode = 3
@@ -201,6 +214,9 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
+[node name="SettingsMenu" parent="UILayer" unique_id=1945899117 instance=ExtResource("8_67ri8")]
+visible = false
+
 [connection signal="button_down" from="UILayer/GameOverMenu/VBoxContainer/Button" to="." method="_on_button_button_down"]
 [connection signal="pressed" from="UILayer/GameOverMenu/VBoxContainer/Button" to="." method="_on_button_pressed"]
 [connection signal="button_down" from="UILayer/PauseMenu/continue" to="." method="_on_button_button_down"]
@@ -209,6 +225,7 @@ size_flags_vertical = 4
 [connection signal="pressed" from="UILayer/PauseMenu/restart" to="." method="_on_restart_pressed"]
 [connection signal="button_down" from="UILayer/PauseMenu/quit" to="." method="_on_button_button_down"]
 [connection signal="pressed" from="UILayer/PauseMenu/quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="UILayer/PauseMenu/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="UILayer/UpgradeMenu/VBoxContainer/HBoxContainer/card1" to="." method="_on_card_1_pressed"]
 [connection signal="pressed" from="UILayer/UpgradeMenu/VBoxContainer/HBoxContainer/card2" to="." method="_on_card_2_pressed"]
 [connection signal="pressed" from="UILayer/UpgradeMenu/VBoxContainer/HBoxContainer/card3" to="." method="_on_card_3_pressed"]
