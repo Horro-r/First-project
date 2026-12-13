@@ -81,8 +81,10 @@ func level_up():
 	level += 1
 	current_xp = 0
 	xp_to_next_level = int(xp_to_next_level * 1.5) # каждый уровень нужно в 1.5 раза больше опыта
+	$UILayer/MessageLog.add_message("Уровень повышен! Теперь уровень: " + str(level), Color.GOLD) 
 	show_upgrades()
 	print("Уровень повышен! Теперь уровень: ", level)
+	
 	
 func show_upgrades():
 	upgrade_menu.visible = true
@@ -121,13 +123,20 @@ func _on_card_pressed(index: int):
 func apply_upgrade(index):
 	var type = upgrades[index]["type"]
 	var p = player
+	var upgrade_name = upgrades[index]["name"] #запоминить название для лога
 	
 	if type == "speed":
 		p.SPEED += 20.0 
+		$UILayer/MessageLog.add_message(upgrade_name + " улучшена! (+20 к скорости)", Color.MEDIUM_SPRING_GREEN)
+		
 	elif type == "fire_rate":
 		p.fire_rate = max(0.1, p.fire_rate - 0.2)
+		$UILayer/MessageLog.add_message(upgrade_name + " улучшена!", Color.CYAN)
+		
 	elif type == "max_hp":
 		p.hp += 20
+		$UILayer/MessageLog.add_message(upgrade_name + " увеличено! (Текущее ХП: " + str(p.hp) + ")", Color.PINK)
 		
 	upgrade_menu.visible = false
 	get_tree().paused = false
+	

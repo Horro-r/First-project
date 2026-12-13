@@ -3,6 +3,7 @@ signal player_died
 
 @onready var anim = $AnimatedSprite2D
 @onready var hp_bar = $HealthBar
+@onready var message_log = get_tree().current_scene.get_node("UILayer/MessageLog")
 
 @export var bullet_scene: PackedScene
 @export var fire_rate: float = 1.0 
@@ -62,7 +63,7 @@ func shoot():
 		if global_position.distance_to(e.global_position) < global_position.distance_to(closest_enemy.global_position):
 			closest_enemy = e
 
-	# создание пули
+	#создание пули
 	var bullet = bullet_scene.instantiate()
 	bullet.global_position = global_position
 	bullet.direction = (closest_enemy.global_position - global_position).normalized()
@@ -72,6 +73,7 @@ func shoot():
 func take_damage(amount: int):
 	hp -= amount
 	hp_bar.value = hp 
+	message_log.add_message("Игрок получил урон, Осталось ХП: " + str(hp), Color.RED) #а это уже для вывода на экран
 	print("Игрок получил урон, Осталось ХП: ", hp) #для моей проверки в консоле
 	if hp <= 0:
 		player_died.emit()

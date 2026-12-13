@@ -6,14 +6,16 @@
 [ext_resource type="PackedScene" uid="uid://kyxg0c8ubo3w" path="res://enemies/yellow_slime.tscn" id="4_0i4oc"]
 [ext_resource type="Texture2D" uid="uid://bhr6geguhnpiv" path="res://assets/grass_var2.png" id="5_bsumw"]
 [ext_resource type="PackedScene" uid="uid://5sgy0k2htp7b" path="res://player/player.tscn" id="6_fwcvl"]
-[ext_resource type="FontFile" uid="uid://1vwuy6dpxjws" path="res://assets/ShoptronicSP Basic.otf" id="7_na0o7"]
+[ext_resource type="FontFile" path="res://assets/ShoptronicSP Basic.otf" id="7_na0o7"]
 [ext_resource type="PackedScene" uid="uid://c313yjljcilds" path="res://scenes/SettingsMenu.tscn.tscn" id="8_67ri8"]
 [ext_resource type="Texture2D" uid="uid://cfb257cd682sq" path="res://assets/icon_sttings_.png" id="8_grrlh"]
+[ext_resource type="PackedScene" uid="uid://bufes6qo27oq3" path="res://scenes/message_log.tscn" id="10_0i4oc"]
+[ext_resource type="PackedScene" uid="uid://b56h1rykkj635" path="res://scenes/message_item.tscn" id="11_bsumw"]
 
 [node name="main" type="Node2D" unique_id=54135413]
 y_sort_enabled = true
 script = ExtResource("1_4dugh")
-slime_scenes = Array[PackedScene]([ExtResource("2_67ri8"), ExtResource("2_67ri8"), ExtResource("3_grrlh"), ExtResource("3_grrlh"), ExtResource("2_67ri8"), ExtResource("4_0i4oc")])
+slime_scenes = Array[PackedScene]([ExtResource("2_67ri8"), ExtResource("2_67ri8"), ExtResource("3_grrlh"), ExtResource("3_grrlh"), ExtResource("2_67ri8"), ExtResource("4_0i4oc"), ExtResource("4_0i4oc")])
 
 [node name="grass" type="Sprite2D" parent="." unique_id=1624477112]
 z_index = -1
@@ -216,6 +218,9 @@ size_flags_vertical = 4
 
 [node name="SettingsMenu" parent="UILayer" unique_id=1945899117 instance=ExtResource("8_67ri8")]
 visible = false
+
+[node name="MessageLog" parent="UILayer" unique_id=67726355 instance=ExtResource("10_0i4oc")]
+message_scene = ExtResource("11_bsumw")
 
 [connection signal="button_down" from="UILayer/GameOverMenu/VBoxContainer/Button" to="." method="_on_button_button_down"]
 [connection signal="pressed" from="UILayer/GameOverMenu/VBoxContainer/Button" to="." method="_on_button_pressed"]

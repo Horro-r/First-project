@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b56h1rykkj635"]
+
+[ext_resource type="FontFile" uid="uid://e4bm016r6nv3" path="res://HS_LunaObscura.ttf" id="1_ff2em"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d5c2r"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0, 0, 0, 0.2784314)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="MessageItem" type="PanelContainer" unique_id=2058464577]
+offset_left = 10.0
+offset_top = -30.0
+offset_right = 132.00002
+offset_bottom = -11.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_d5c2r")
+
+[node name="MessageText" type="Label" parent="." unique_id=1259725322]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_fonts/font = ExtResource("1_ff2em")
+theme_override_font_sizes/font_size = 9
+text = "Текстовое сообщение"

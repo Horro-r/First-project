@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bufes6qo27oq3"]
+
+[ext_resource type="Script" uid="uid://c6d24lqv4ac52" path="res://scenes/message_log.gd" id="1_ag5bg"]
+
+[node name="MessageLog" type="Control" unique_id=67726355]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -40.0
+offset_right = 60.0
+grow_vertical = 0
+script = ExtResource("1_ag5bg")
+
+[node name="MessagesContainer" type="VBoxContainer" parent="." unique_id=324981725]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+offset_transform_enabled = true
+theme_override_constants/separation = 5
+alignment = 2

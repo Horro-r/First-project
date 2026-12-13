@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c313yjljcilds"]
 
-[ext_resource type="FontFile" uid="uid://1vwuy6dpxjws" path="res://assets/ShoptronicSP Basic.otf" id="1_ss4i5"]
+[ext_resource type="FontFile" path="res://assets/ShoptronicSP Basic.otf" id="1_ss4i5"]
 
 [node name="SettingsMenu" type="Control" unique_id=1945899117]
 process_mode = 3
@@ -39,6 +39,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_ss4i5")
+theme_override_font_sizes/font_size = 28
 text = "громкость кнопок "
 
 [node name="ButtonsSlider" type="HSlider" parent="VBoxContainer/ButtonsRow" unique_id=821916440]
