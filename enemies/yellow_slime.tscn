@@ -170,7 +170,7 @@ scale = Vector2(0.2, 0.2)
 sprite_frames = SubResource("SpriteFrames_2002g")
 animation = &"walk_left"
 
-[node name="Hitbox" type="Area2D" parent="." unique_id=1786305307]
+[node name="Hitbox" type="Area2D" parent="." unique_id=1786305307 groups=["enemy"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1895275956]
 shape = SubResource("CircleShape2D_1ec32")

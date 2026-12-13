@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c1cw785gjvmdt"]
 
-[ext_resource type="Script" uid="uid://m57uiomb1yhe" path="res://enemies/slime.gd" id="1_1hq06"]
+[ext_resource type="Script" uid="uid://cxv5d6lbvb41o" path="res://enemies/violet_slime.gd" id="1_x5ko6"]
 [ext_resource type="Texture2D" uid="uid://c3nyo0vqlbbff" path="res://enemies/slime violet_left.png" id="2_1hq06"]
 [ext_resource type="Texture2D" uid="uid://djevcssvvhnmh" path="res://enemies/shadow_.png" id="2_jyftt"]
 [ext_resource type="PackedScene" uid="uid://b0knja5eh88u8" path="res://scenes/xp_gem.tscn" id="2_xr2la"]
@@ -152,7 +152,7 @@ animations = [{
 radius = 9.0
 
 [node name="slime2" type="CharacterBody2D" unique_id=921964983 groups=["enemy"]]
-script = ExtResource("1_1hq06")
+script = ExtResource("1_x5ko6")
 xp_gem_scene = ExtResource("2_xr2la")
 
 [node name="shadow" type="Sprite2D" parent="." unique_id=935129563]

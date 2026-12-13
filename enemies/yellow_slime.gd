@@ -2,7 +2,7 @@ extends CharacterBody2D
 @onready var sprite = $AnimatedSprite2D #ссылка на картинку 
 
 @export var speed: float = 30.0
-@export var damage: int = 15 # Сколько урона наносит
+@export var damage: int = 5 # Сколько урона наносит
 @export var max_hp: int = 2
 @export var xp_gem_scene: PackedScene
 

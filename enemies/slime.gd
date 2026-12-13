@@ -3,7 +3,7 @@ extends CharacterBody2D
 
 @export var speed: float = 30.0
 @export var damage: int = 10 # Сколько урона наносит
-@export var max_hp: int = 3
+@export var max_hp: int = 5
 @export var xp_gem_scene: PackedScene
 
 var player: Node2D
@@ -36,8 +36,8 @@ func _on_hitbox_body_entered(body):
 		body.take_damage(damage) # Бьем игрока
 		can_attack = false       # Отключить возможность бить
 	
-		# 1 сек и разрешение бить
-		await get_tree().create_timer(1.0).timeout 
+		# n сек и разрешение бить
+		await get_tree().create_timer(0.5).timeout 
 		can_attack = true
 
 func take_damage():
