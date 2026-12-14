@@ -18,11 +18,11 @@ func add_message(text: String, color: Color = Color.WHITE) -> void:
 		var oldest = container.get_child(0)
 		container.remove_child(oldest)
 		oldest.queue_free()
-		
+
 	var label: Label = msg.get_node("Panel/MessageText")
 	label.text = text
 	label.add_theme_color_override("font_color", color)
-		
+
 	var tween = create_tween()
 	#плавно делаем прозрачным 
 	tween.tween_interval(display_time)

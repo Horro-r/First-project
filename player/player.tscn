@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://5sgy0k2htp7b"]
 
 [ext_resource type="Script" uid="uid://khx1q10ks7x3" path="res://player/player.gd" id="1_boad6"]
-[ext_resource type="PackedScene" uid="uid://c5ipgv3iqb186" path="res://scenes/Bullet.tscn" id="2_hqtel"]
+[ext_resource type="PackedScene" uid="uid://c5ipgv3iqb186" path="res://objects/Bullet.tscn" id="2_hqtel"]
 [ext_resource type="Texture2D" uid="uid://b6je74rj0ryo5" path="res://player/shadow_player.png" id="3_hqtel"]
 [ext_resource type="Texture2D" uid="uid://cxlftegkpq2tb" path="res://player/Basic Charakter Spritesheet.png" id="3_sweqy"]
 [ext_resource type="Texture2D" uid="uid://c0dfm6ekmiia5" path="res://player/HP bar background.png" id="5_2hs0m"]

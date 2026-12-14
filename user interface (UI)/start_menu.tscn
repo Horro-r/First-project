@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bkxs1tctubsal"]
 
-[ext_resource type="Script" uid="uid://duxro5awlgxvc" path="res://scenes/start_menu.gd" id="1_thu50"]
+[ext_resource type="Script" uid="uid://duxro5awlgxvc" path="res://user interface (UI)/start_menu.gd" id="1_thu50"]
 [ext_resource type="Texture2D" uid="uid://c4bhtiyyep67t" path="res://assets/background_menu.jpg" id="2_m7x51"]
-[ext_resource type="FontFile" uid="uid://bwms67o8vnv40" path="res://ShoptronicSP Basic.otf" id="4_h61rw"]
+[ext_resource type="FontFile" uid="uid://bwms67o8vnv40" path="res://assets/ShoptronicSP Basic.otf" id="4_h61rw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m7x51"]
 bg_color = Color(0.20392157, 0.28235295, 0.09411765, 0.5921569)

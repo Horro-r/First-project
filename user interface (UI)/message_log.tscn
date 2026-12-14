@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bufes6qo27oq3"]
 
-[ext_resource type="Script" uid="uid://c6d24lqv4ac52" path="res://scenes/message_log.gd" id="1_ag5bg"]
+[ext_resource type="Script" uid="uid://c6d24lqv4ac52" path="res://user interface (UI)/message_log.gd" id="1_ag5bg"]
 
 [node name="MessageLog" type="Control" unique_id=67726355]
 layout_mode = 3

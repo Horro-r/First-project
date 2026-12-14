@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c313yjljcilds"]
 
-[ext_resource type="Script" uid="uid://bn1htdke2n6h1" path="res://scenes/SettingsMenu.gd" id="1_llnsp"]
-[ext_resource type="FontFile" uid="uid://bwms67o8vnv40" path="res://ShoptronicSP Basic.otf" id="1_ss4i5"]
+[ext_resource type="Script" uid="uid://bn1htdke2n6h1" path="res://user interface (UI)/SettingsMenu.gd" id="1_llnsp"]
+[ext_resource type="FontFile" uid="uid://bwms67o8vnv40" path="res://assets/ShoptronicSP Basic.otf" id="1_ss4i5"]
 [ext_resource type="Texture2D" uid="uid://cfb257cd682sq" path="res://assets/icon_sttings_.png" id="2_xvebh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_llnsp"]

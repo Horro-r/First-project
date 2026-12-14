@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b56h1rykkj635"]
 
-[ext_resource type="FontFile" uid="uid://e4bm016r6nv3" path="res://HS_LunaObscura.ttf" id="1_ff2em"]
+[ext_resource type="FontFile" uid="uid://e4bm016r6nv3" path="res://assets/HS_LunaObscura.ttf" id="1_tucb4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d5c2r"]
 content_margin_left = 5.0
@@ -26,6 +26,6 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_d5c2r")
 [node name="MessageText" type="Label" parent="Panel" unique_id=1259725322]
 layout_mode = 2
 size_flags_horizontal = 8
-theme_override_fonts/font = ExtResource("1_ff2em")
+theme_override_fonts/font = ExtResource("1_tucb4")
 theme_override_font_sizes/font_size = 9
 text = "Текстовое сообщение"

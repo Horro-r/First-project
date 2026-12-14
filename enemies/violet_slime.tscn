@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cxv5d6lbvb41o" path="res://enemies/violet_slime.gd" id="1_x5ko6"]
 [ext_resource type="Texture2D" uid="uid://c3nyo0vqlbbff" path="res://enemies/slime violet_left.png" id="2_1hq06"]
 [ext_resource type="Texture2D" uid="uid://djevcssvvhnmh" path="res://enemies/shadow_.png" id="2_jyftt"]
-[ext_resource type="PackedScene" uid="uid://b0knja5eh88u8" path="res://scenes/xp_gem.tscn" id="2_xr2la"]
+[ext_resource type="PackedScene" uid="uid://b0knja5eh88u8" path="res://objects/xp_gem.tscn" id="2_xr2la"]
 [ext_resource type="Texture2D" uid="uid://b6dr6r3y1xv3u" path="res://enemies/slime violet.png" id="3_jyftt"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xbb2s"]

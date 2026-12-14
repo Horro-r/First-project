@@ -2,7 +2,7 @@ extends Node2D
 
 @export var slime_scenes: Array[PackedScene]
 @export var health_pickup_scene: PackedScene
-	
+
 @onready var player = get_tree().get_first_node_in_group("player")
 @onready var timer = $Timer
 @onready var game_over_menu = $UILayer/GameOverMenu
@@ -30,10 +30,10 @@ func _ready():
 	health_timer.timeout.connect(_on_health_timer_timeout)
 	add_child(health_timer)
 	health_timer.start()
-	
+
 	player.player_died.connect(_on_player_died)
 	$UILayer/SettingsMenu.visible = false
-	
+
 
 
 
@@ -51,7 +51,7 @@ func _on_timer_timeout():
 		var angle = randf() * TAU  # Случайный угол
 		var distance = 300.0
 		slime.global_position = player.global_position + Vector2(cos(angle), sin(angle)) * distance
-		
+
 		add_child(slime)
 
 
@@ -74,7 +74,7 @@ func _on_restart_pressed() -> void:
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
-	
+
 #меню настроек 
 func _on_settings_button_pressed() -> void:
 	$UILayer/PauseMenu.visible = false
@@ -101,15 +101,15 @@ func level_up():
 	$UILayer/MessageLog.add_message("Уровень повышен! Теперь уровень: " + str(level), Color.GOLD) 
 	show_upgrades()
 	print("Уровень повышен! Теперь уровень: ", level)
-	
-	
+
+
 func show_upgrades():
 	upgrade_menu.visible = true
 	get_tree().paused = true
-	
+
 	#перемешиваем улучшения, чтобы выпадали случайно
 	upgrades.shuffle()
-	
+
 	#текст на кнопках
 	$UILayer/UpgradeMenu/VBoxContainer/HBoxContainer/card1.text = upgrades[0]["name"]
 	$UILayer/UpgradeMenu/VBoxContainer/HBoxContainer/card2.text = upgrades[1]["name"]
@@ -141,34 +141,33 @@ func apply_upgrade(index):
 	var type = upgrades[index]["type"]
 	var p = player
 	var upgrade_name = upgrades[index]["name"] #запоминить название для лога
-	
+
 	if type == "speed":
 		p.SPEED += 20.0 
 		$UILayer/MessageLog.add_message(upgrade_name + " улучшена! (+20 к скорости)", Color.MEDIUM_SPRING_GREEN)
-		
+
 	elif type == "fire_rate":
 		p.fire_rate = max(0.1, p.fire_rate - 0.2)
 		$UILayer/MessageLog.add_message(upgrade_name + " улучшена!", Color.CYAN)
-		
+
 	elif type == "max_hp":
 		p.hp += 20
 		$UILayer/MessageLog.add_message(upgrade_name + " увеличено! (Текущее HP: " + str(p.hp) + ")", Color.PINK)
-		
+
 	upgrade_menu.visible = false
 	get_tree().paused = false
-	
-	
+
 func _on_health_timer_timeout():
 	if player != null and health_pickup_scene != null:
 		var pickup = health_pickup_scene.instantiate()
-		
+
 		#спавним от 120 до 220 пикселей
 		var angle = randf() * TAU
 		var distance = randf_range(120.0, 220.0)
 		pickup.global_position = player.global_position + Vector2(cos(angle), sin(angle)) * distance
-		
+
 		add_child(pickup)
-	
+
 	#перезапускаем таймер со случайной задержкой, чтобы было не ритмично
 	health_timer.wait_time = randf_range(10.0, 15.0)
 	health_timer.start()

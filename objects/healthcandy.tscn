@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d3klvoj8ndg8"]
 
-[ext_resource type="Script" uid="uid://cx5gkmy5fow5q" path="res://scenes/healthcandy.gd" id="1_04l21"]
+[ext_resource type="Script" uid="uid://cx5gkmy5fow5q" path="res://objects/healthcandy.gd" id="1_04l21"]
 [ext_resource type="Texture2D" uid="uid://b5d03q3lb5tcw" path="res://objects/Healthcandy.png" id="1_xe0t2"]
 [ext_resource type="Texture2D" uid="uid://djevcssvvhnmh" path="res://enemies/shadow_.png" id="2_0xjdv"]
 

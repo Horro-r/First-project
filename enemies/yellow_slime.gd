@@ -16,7 +16,7 @@ func _ready():
 	t.autostart = true
 	t.timeout.connect(Sounds.jump.play)   # напрямую, без функций-обработчиков
 	add_child(t)
-	
+
 	current_hp = max_hp
 	player = get_tree().get_first_node_in_group("player")
 	# сигнал касания игрока
