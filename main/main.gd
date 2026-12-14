@@ -1,8 +1,8 @@
 extends Node2D
 
 @export var slime_scenes: Array[PackedScene]
-
-
+@export var health_pickup_scene: PackedScene
+	
 @onready var player = get_tree().get_first_node_in_group("player")
 @onready var timer = $Timer
 @onready var game_over_menu = $UILayer/GameOverMenu
@@ -11,7 +11,7 @@ extends Node2D
 var current_xp: int = 0
 var level: int = 1
 var xp_to_next_level: int = 30 # cколько нужно для 2 уровня
-
+var health_timer: Timer
 
 var upgrades = [
 	{"name": "Скорость", "type": "speed"},
@@ -24,8 +24,18 @@ func _ready():
 		b.pressed.connect(Sounds.click.play)
 	#сигнал таймера 
 	timer.timeout.connect(_on_timer_timeout)
+	health_timer = Timer.new()
+	health_timer.wait_time = randf_range(50.0, 100.0)
+	health_timer.one_shot = true
+	health_timer.timeout.connect(_on_health_timer_timeout)
+	add_child(health_timer)
+	health_timer.start()
+	
 	player.player_died.connect(_on_player_died)
 	$UILayer/SettingsMenu.visible = false
+	
+
+
 
 func _on_player_died():
 	game_over_menu.visible = true #экран
@@ -64,11 +74,18 @@ func _on_restart_pressed() -> void:
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
-
+	
+#меню настроек 
 func _on_settings_button_pressed() -> void:
 	$UILayer/PauseMenu.visible = false
 	$UILayer/SettingsMenu.visible = true
-	
+# Подключаем сигнал возврата (один раз или при каждом открытии)
+	if not $UILayer/SettingsMenu.closed.is_connected(_on_settings_closed):
+		$UILayer/SettingsMenu.closed.connect(_on_settings_closed)
+
+func _on_settings_closed() -> void:
+	$UILayer/SettingsMenu.visible = false
+	$UILayer/PauseMenu.visible = true
 
 
 # вызывается кристаллом
@@ -135,8 +152,23 @@ func apply_upgrade(index):
 		
 	elif type == "max_hp":
 		p.hp += 20
-		$UILayer/MessageLog.add_message(upgrade_name + " увеличено! (Текущее ХП: " + str(p.hp) + ")", Color.PINK)
+		$UILayer/MessageLog.add_message(upgrade_name + " увеличено! (Текущее HP: " + str(p.hp) + ")", Color.PINK)
 		
 	upgrade_menu.visible = false
 	get_tree().paused = false
 	
+	
+func _on_health_timer_timeout():
+	if player != null and health_pickup_scene != null:
+		var pickup = health_pickup_scene.instantiate()
+		
+		#спавним от 120 до 220 пикселей
+		var angle = randf() * TAU
+		var distance = randf_range(120.0, 220.0)
+		pickup.global_position = player.global_position + Vector2(cos(angle), sin(angle)) * distance
+		
+		add_child(pickup)
+	
+	#перезапускаем таймер со случайной задержкой, чтобы было не ритмично
+	health_timer.wait_time = randf_range(10.0, 15.0)
+	health_timer.start()

@@ -5,9 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://c1cw785gjvmdt" path="res://enemies/violet_slime.tscn" id="3_grrlh"]
 [ext_resource type="PackedScene" uid="uid://kyxg0c8ubo3w" path="res://enemies/yellow_slime.tscn" id="4_0i4oc"]
 [ext_resource type="Texture2D" uid="uid://bhr6geguhnpiv" path="res://assets/grass_var2.png" id="5_bsumw"]
+[ext_resource type="PackedScene" uid="uid://d3klvoj8ndg8" path="res://scenes/healthcandy.tscn" id="5_fwcvl"]
 [ext_resource type="PackedScene" uid="uid://5sgy0k2htp7b" path="res://player/player.tscn" id="6_fwcvl"]
-[ext_resource type="FontFile" path="res://assets/ShoptronicSP Basic.otf" id="7_na0o7"]
 [ext_resource type="PackedScene" uid="uid://c313yjljcilds" path="res://scenes/SettingsMenu.tscn.tscn" id="8_67ri8"]
+[ext_resource type="FontFile" uid="uid://bwms67o8vnv40" path="res://ShoptronicSP Basic.otf" id="8_fwcvl"]
 [ext_resource type="Texture2D" uid="uid://cfb257cd682sq" path="res://assets/icon_sttings_.png" id="8_grrlh"]
 [ext_resource type="PackedScene" uid="uid://bufes6qo27oq3" path="res://scenes/message_log.tscn" id="10_0i4oc"]
 [ext_resource type="PackedScene" uid="uid://b56h1rykkj635" path="res://scenes/message_item.tscn" id="11_bsumw"]
@@ -15,7 +16,8 @@
 [node name="main" type="Node2D" unique_id=54135413]
 y_sort_enabled = true
 script = ExtResource("1_4dugh")
-slime_scenes = Array[PackedScene]([ExtResource("2_67ri8"), ExtResource("2_67ri8"), ExtResource("3_grrlh"), ExtResource("3_grrlh"), ExtResource("2_67ri8"), ExtResource("4_0i4oc"), ExtResource("4_0i4oc")])
+slime_scenes = Array[PackedScene]([ExtResource("2_67ri8"), ExtResource("2_67ri8"), ExtResource("3_grrlh"), ExtResource("3_grrlh"), ExtResource("2_67ri8"), ExtResource("4_0i4oc"), ExtResource("4_0i4oc"), ExtResource("4_0i4oc")])
+health_pickup_scene = ExtResource("5_fwcvl")
 
 [node name="grass" type="Sprite2D" parent="." unique_id=1624477112]
 z_index = -1
@@ -69,14 +71,14 @@ grow_vertical = 2
 
 [node name="Label" type="Label" parent="UILayer/GameOverMenu/VBoxContainer" unique_id=714198553]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("7_na0o7")
+theme_override_fonts/font = ExtResource("8_fwcvl")
 theme_override_font_sizes/font_size = 27
 text = "ВЫ ПОГИБЛИ"
 
 [node name="Button" type="Button" parent="UILayer/GameOverMenu/VBoxContainer" unique_id=575873564]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5219067, 0.96140283, 0.3357411, 1)
-theme_override_fonts/font = ExtResource("7_na0o7")
+theme_override_fonts/font = ExtResource("8_fwcvl")
 theme_override_font_sizes/font_size = 20
 text = "НАЧАТЬ ЗАНОВО"
 
@@ -102,7 +104,7 @@ offset_right = 18.0
 offset_bottom = 8.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(3.008172e-08, 0.23814762, 0.12350691, 0.41960785)
+color = Color(0, 0.23921569, 0.12156863, 0.4509804)
 
 [node name="continue" type="Button" parent="UILayer/PauseMenu" unique_id=195887608]
 layout_mode = 0
@@ -111,7 +113,7 @@ offset_top = 147.0
 offset_right = 390.0
 offset_bottom = 178.0
 theme_override_colors/font_color = Color(0.5219067, 0.96140283, 0.3357411, 1)
-theme_override_fonts/font = ExtResource("7_na0o7")
+theme_override_fonts/font = ExtResource("8_fwcvl")
 theme_override_font_sizes/font_size = 20
 text = "Продолжить"
 
@@ -122,7 +124,7 @@ offset_top = 109.0
 offset_right = 390.0
 offset_bottom = 140.0
 theme_override_colors/font_color = Color(0.5219067, 0.96140283, 0.3357411, 1)
-theme_override_fonts/font = ExtResource("7_na0o7")
+theme_override_fonts/font = ExtResource("8_fwcvl")
 theme_override_font_sizes/font_size = 20
 text = "Рестарт "
 
@@ -133,7 +135,7 @@ offset_top = 188.0
 offset_right = 390.0
 offset_bottom = 219.0
 theme_override_colors/font_color = Color(0.5219067, 0.96140283, 0.3357411, 1)
-theme_override_fonts/font = ExtResource("7_na0o7")
+theme_override_fonts/font = ExtResource("8_fwcvl")
 theme_override_font_sizes/font_size = 20
 text = "Выйти"
 
@@ -171,7 +173,7 @@ offset_right = 435.5
 offset_bottom = 55.865017
 size_flags_horizontal = 4
 size_flags_vertical = 0
-theme_override_fonts/font = ExtResource("7_na0o7")
+theme_override_fonts/font = ExtResource("8_fwcvl")
 theme_override_font_sizes/font_size = 22
 text = "Уровень повышен!"
 
@@ -221,6 +223,9 @@ visible = false
 
 [node name="MessageLog" parent="UILayer" unique_id=67726355 instance=ExtResource("10_0i4oc")]
 message_scene = ExtResource("11_bsumw")
+
+[node name="Healthcandy" parent="." unique_id=778997031 instance=ExtResource("5_fwcvl")]
+position = Vector2(358, 208)
 
 [connection signal="button_down" from="UILayer/GameOverMenu/VBoxContainer/Button" to="." method="_on_button_button_down"]
 [connection signal="pressed" from="UILayer/GameOverMenu/VBoxContainer/Button" to="." method="_on_button_pressed"]
