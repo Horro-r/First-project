@@ -11,13 +11,17 @@ func add_message(text: String, color: Color = Color.WHITE) -> void:
 	var msg = message_scene.instantiate()
 	container.add_child(msg)
 
-	msg.get_node("MessageText").text = text
-	msg.get_node("MessageText").add_theme_color_override("font_color", color)
+	msg.get_node("Panel/MessageText").text = text
+	msg.get_node("Panel/MessageText").add_theme_color_override("font_color", color)
 
 	if container.get_child_count() > max_messages:
 		var oldest = container.get_child(0)
 		container.remove_child(oldest)
 		oldest.queue_free()
+		
+	var label: Label = msg.get_node("Panel/MessageText")
+	label.text = text
+	label.add_theme_color_override("font_color", color)
 		
 	var tween = create_tween()
 	#плавно делаем прозрачным 

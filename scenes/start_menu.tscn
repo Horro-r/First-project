@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bkxs1tctubsal"]
 
-[ext_resource type="FontFile" path="res://assets/ShoptronicSP Basic.otf" id="1_ouf4f"]
-[ext_resource type="Script" uid="uid://duxro5awlgxvc" path="res://main/start_menu.gd" id="1_thu50"]
+[ext_resource type="Script" uid="uid://duxro5awlgxvc" path="res://scenes/start_menu.gd" id="1_thu50"]
 [ext_resource type="Texture2D" uid="uid://c4bhtiyyep67t" path="res://assets/background_menu.jpg" id="2_m7x51"]
 [ext_resource type="FontFile" uid="uid://bwms67o8vnv40" path="res://ShoptronicSP Basic.otf" id="4_h61rw"]
 
@@ -32,7 +31,7 @@ offset_top = 85.0
 offset_right = 500.68542
 offset_bottom = 162.99991
 theme_override_colors/font_color = Color(0, 0.36218256, 0.6558428, 1)
-theme_override_fonts/font = ExtResource("1_ouf4f")
+theme_override_fonts/font = ExtResource("4_h61rw")
 theme_override_font_sizes/font_size = 60
 text = "Purrvivors"
 
