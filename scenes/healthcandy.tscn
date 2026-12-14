@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://d3klvoj8ndg8"]
+
+[ext_resource type="Script" uid="uid://cx5gkmy5fow5q" path="res://scenes/healthcandy.gd" id="1_04l21"]
+[ext_resource type="Texture2D" uid="uid://b5d03q3lb5tcw" path="res://objects/Healthcandy.png" id="1_xe0t2"]
+[ext_resource type="Texture2D" uid="uid://djevcssvvhnmh" path="res://enemies/shadow_.png" id="2_0xjdv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ec32"]
+size = Vector2(41, 15)
+
+[node name="Healthcandy" type="Area2D" unique_id=778997031]
+scale = Vector2(0.25, 0.25)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_04l21")
+
+[node name="shadow" type="Sprite2D" parent="." unique_id=1339777301]
+modulate = Color(1, 1, 1, 0.35686275)
+position = Vector2(0.31, 1.9)
+scale = Vector2(1.411, 0.669)
+texture = ExtResource("2_0xjdv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1746857019]
+texture = ExtResource("1_xe0t2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1316786811]
+position = Vector2(-0.5, -3.5)
+shape = SubResource("RectangleShape2D_1ec32")
