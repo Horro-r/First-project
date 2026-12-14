@@ -160,6 +160,7 @@ atlas = ExtResource("7_1jxqw")
 region = Rect2(21, 21, 20, 2)
 
 [node name="player" type="CharacterBody2D" unique_id=2131070412 groups=["player"]]
+collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_boad6")
 bullet_scene = ExtResource("2_hqtel")

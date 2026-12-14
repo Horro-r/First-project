@@ -73,7 +73,7 @@ func shoot():
 func take_damage(amount: int):
 	hp -= amount
 	hp_bar.value = hp 
-	message_log.add_message("Игрок получил урон, Осталось ХП: " + str(hp), Color.RED) #а это уже для вывода на экран
+	message_log.add_message("Игрок получил урон, Осталось HP: " + str(hp), Color.RED) #а это уже для вывода на экран
 	print("Игрок получил урон, Осталось ХП: ", hp) #для моей проверки в консоле
 	if hp <= 0:
 		player_died.emit()

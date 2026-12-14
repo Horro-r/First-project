@@ -152,6 +152,8 @@ animations = [{
 radius = 9.0
 
 [node name="slime2" type="CharacterBody2D" unique_id=921964983 groups=["enemy"]]
+collision_layer = 4
+collision_mask = 5
 script = ExtResource("1_4l1t8")
 xp_gem_scene = ExtResource("2_2002g")
 
@@ -171,6 +173,8 @@ animation = &"walk_left"
 frame_progress = 0.94008994
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1786305307]
+collision_layer = 4
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1895275956]
 shape = SubResource("CircleShape2D_1ec32")
