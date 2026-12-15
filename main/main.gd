@@ -16,7 +16,7 @@ var health_timer: Timer
 var upgrades = [
 	{"name": "Скорость", "type": "speed"},
 	{"name": "Скорострельность", "type": "fire_rate"},
-	{"name": "Макс. ХП", "type": "max_hp"}
+	{"name": "Макс. HP", "type": "max_hp"}
 ]
 
 func _ready():
@@ -151,6 +151,7 @@ func apply_upgrade(index):
 		$UILayer/MessageLog.add_message(upgrade_name + " улучшена!", Color.CYAN)
 
 	elif type == "max_hp":
+		p.max_hp += 20
 		p.hp += 20
 		$UILayer/MessageLog.add_message(upgrade_name + " увеличено! (Текущее HP: " + str(p.hp) + ")", Color.PINK)
 

@@ -9,6 +9,7 @@ signal player_died
 @export var fire_rate: float = 1.0 
 var shoot_timer: float = 0.0
 var hp: int = 100 
+var max_hp: int = 100
 
 var SPEED = 60.0
 const JUMP_VELOCITY = -400.0
@@ -16,6 +17,7 @@ const JUMP_VELOCITY = -400.0
 
 func _ready():
 	add_to_group("player")
+	hp = max_hp
 	hp_bar.max_value = hp
 	hp_bar.value = hp
 
@@ -74,6 +76,6 @@ func take_damage(amount: int):
 	hp -= amount
 	hp_bar.value = hp 
 	message_log.add_message("Игрок получил урон, Осталось HP: " + str(hp), Color.RED) #а это уже для вывода на экран
-	print("Игрок получил урон, Осталось ХП: ", hp) #для моей проверки в консоле
+	print("Игрок получил урон, Осталось HP: ", hp) #для моей проверки в консоле
 	if hp <= 0:
 		player_died.emit()
