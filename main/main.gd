@@ -8,14 +8,21 @@ extends Node2D
 @onready var game_over_menu = $UILayer/GameOverMenu
 @onready var upgrade_menu = $UILayer/UpgradeMenu
 
+
+@export var start_spawn_time: float = 2.5   #стартовый интервал спавна 
+@export var max_enemies_on_map: int = 40    #макс мобов
+@export var min_spawn_interval: float = 0.7 #самый быстрый возможный интервал
+
+
 var current_xp: int = 0
 var level: int = 1
 var xp_to_next_level: int = 30 # cколько нужно для 2 уровня
 var health_timer: Timer
+var elapsed_time: float = 0.0
 
 var upgrades = [
 	{"name": "Скорость", "type": "speed"},
-	{"name": "Скорострельность", "type": "fire_rate"},
+	{"name": "Скорость стрельбы", "type": "fire_rate"},
 	{"name": "Макс. HP", "type": "max_hp"}
 ]
 
@@ -34,25 +41,43 @@ func _ready():
 	player.player_died.connect(_on_player_died)
 	$UILayer/SettingsMenu.visible = false
 
-
+func _process(delta: float) -> void:
+	elapsed_time += delta
 
 
 func _on_player_died():
 	game_over_menu.visible = true #экран
 	get_tree().paused = true #игра на паузе
 
+
 func _on_timer_timeout():
-	if player != null and slime_scenes.size() > 0:
-		# Выбираем случайного слайма из списка
+	if player == null or slime_scenes.is_empty():
+		return
+
+	var current_enemies := get_tree().get_nodes_in_group("enemies").size()
+	if current_enemies >= max_enemies_on_map:
+		return  #услишком много мобов = пропускаем
+
+	#мобов за этот тик начиная с 1, каждые 30 секунд +1, максимум 5(мб до 7 повысить потом)
+	var count_to_spawn: int = clamp(1 + int(elapsed_time / 30.0), 1, 5)
+	count_to_spawn = min(count_to_spawn, max_enemies_on_map - current_enemies)
+
+	#Выбираем случайного слайма из списка
+	for i in range(count_to_spawn):
 		var random_index = randi() % slime_scenes.size()
 		var slime = slime_scenes[random_index].instantiate()
-		
-		# Спавним слайма по кругу на расстоянии 300 пикселей от игрока
-		var angle = randf() * TAU  # Случайный угол
-		var distance = 300.0
+
+	# Спавним слайма по кругу на расстоянии 300 пикселей от игрока
+		var angle := randf() * TAU  # Случайный угол
+		var distance := randf_range(280.0, 340.0)
 		slime.global_position = player.global_position + Vector2(cos(angle), sin(angle)) * distance
 
-		add_child(slime)
+		add_child(slime) 
+	# Постепенно ускоряем таймер (от стартового значения до min_spawn_interval)
+	timer.wait_time = clamp(start_spawn_time - elapsed_time * 0.01, min_spawn_interval, start_spawn_time)
+
+
+
 
 
 func _input(event):
@@ -133,7 +158,6 @@ func _on_card_3_pressed() -> void:
 
 func _on_card_pressed(index: int):
 	apply_upgrade(index)
-	
 	upgrade_menu.visible = false
 	get_tree().paused = false
 
@@ -166,9 +190,7 @@ func _on_health_timer_timeout():
 		var angle = randf() * TAU
 		var distance = randf_range(120.0, 220.0)
 		pickup.global_position = player.global_position + Vector2(cos(angle), sin(angle)) * distance
-
 		add_child(pickup)
-
 	#перезапускаем таймер со случайной задержкой, чтобы было не ритмично
 	health_timer.wait_time = randf_range(10.0, 15.0)
 	health_timer.start()

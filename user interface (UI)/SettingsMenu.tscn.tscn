@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bn1htdke2n6h1" path="res://user interface (UI)/SettingsMenu.gd" id="1_llnsp"]
 [ext_resource type="FontFile" uid="uid://bwms67o8vnv40" path="res://assets/ShoptronicSP Basic.otf" id="1_ss4i5"]
-[ext_resource type="Texture2D" uid="uid://cfb257cd682sq" path="res://assets/icon_sttings_.png" id="2_xvebh"]
+[ext_resource type="Texture2D" uid="uid://l2b76gafuymr" path="res://assets/menubackground.png" id="2_ccdtj"]
+[ext_resource type="Texture2D" uid="uid://cfb257cd682sq" path="res://assets/icon_settings_.png" id="2_xvebh"]
+[ext_resource type="Texture2D" uid="uid://us17exnjq1cn" path="res://assets/settingsbutton.png" id="3_7wxym"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_llnsp"]
 content_margin_top = 4.0
@@ -23,6 +25,27 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s758e"]
+bg_color = Color(0.52156866, 0.9607843, 0.3372549, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bmm36"]
+bg_color = Color(0.52156866, 0.9607843, 0.3372549, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1dj1p"]
+bg_color = Color(0.52156866, 0.9607843, 0.3372549, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
 [node name="SettingsMenu" type="Control" unique_id=1945899117]
 process_mode = 3
 layout_mode = 3
@@ -33,7 +56,20 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_llnsp")
 
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=1972487694]
+modulate = Color(0.63529414, 0.2, 0.22352941, 0.7529412)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 18.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.23921569, 0.12156863, 0.4509804)
+
 [node name="Background" type="ColorRect" parent="." unique_id=622924513]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -41,6 +77,42 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0.039685354, 0.011875115, 0.4509804)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=891662748]
+layout_mode = 0
+offset_left = 51.0
+offset_top = -90.0
+offset_right = 147.0
+offset_bottom = 6.0
+scale = Vector2(5.69, 5.69)
+texture = ExtResource("2_ccdtj")
+
+[node name="TextureRect4" type="TextureRect" parent="." unique_id=618321371]
+layout_mode = 0
+offset_left = 129.15501
+offset_top = 80.0
+offset_right = 604.025
+offset_bottom = 426.0
+scale = Vector2(0.835, 0.835)
+texture = ExtResource("3_7wxym")
+
+[node name="TextureRect5" type="TextureRect" parent="." unique_id=1007532876]
+layout_mode = 0
+offset_left = 129.15501
+offset_top = 21.955002
+offset_right = 604.025
+offset_bottom = 367.95502
+scale = Vector2(0.835, 0.835)
+texture = ExtResource("3_7wxym")
+
+[node name="TextureRect6" type="TextureRect" parent="." unique_id=414063874]
+layout_mode = 0
+offset_left = 129.15501
+offset_top = -36.189995
+offset_right = 604.025
+offset_bottom = 309.81
+scale = Vector2(0.835, 0.835)
+texture = ExtResource("3_7wxym")
 
 [node name="BackButton" type="TextureButton" parent="." unique_id=1007901626]
 unique_name_in_owner = true
@@ -61,29 +133,36 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
+offset_left = -179.305
+offset_top = -60.754997
+offset_right = 194.6961
+offset_bottom = 74.244995
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 32
 
 [node name="ButtonsRow" type="HBoxContainer" parent="VBoxContainer" unique_id=494222634]
 unique_name_in_owner = true
 layout_mode = 2
 
 [node name="Label" type="Label" parent="VBoxContainer/ButtonsRow" unique_id=716609704]
-custom_minimum_size = Vector2(300, 0)
+custom_minimum_size = Vector2(270, 0)
+propagate_maximum_size = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5176471, 0.9607843, 0.32941177, 1)
 theme_override_fonts/font = ExtResource("1_ss4i5")
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 24
 text = "громкость кнопок"
 
 [node name="ButtonSlider" type="HSlider" parent="VBoxContainer/ButtonsRow" unique_id=821916440]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 20)
+propagate_maximum_size = true
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_styles/slider = SubResource("StyleBoxFlat_llnsp")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_ps4eb")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_s758e")
 max_value = 1.0
 step = 0.01
 value = 1.0
@@ -93,20 +172,23 @@ unique_name_in_owner = true
 layout_mode = 2
 
 [node name="Label" type="Label" parent="VBoxContainer/AmbientRow" unique_id=2075670362]
-custom_minimum_size = Vector2(300, 0)
+custom_minimum_size = Vector2(270, 0)
+propagate_maximum_size = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5176471, 0.9607843, 0.32941177, 1)
 theme_override_fonts/font = ExtResource("1_ss4i5")
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 24
 text = "громкость фона "
 
 [node name="AmbientSlider" type="HSlider" parent="VBoxContainer/AmbientRow" unique_id=1901183581]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 20)
+propagate_maximum_size = true
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_styles/slider = SubResource("StyleBoxFlat_llnsp")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_ps4eb")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_bmm36")
 max_value = 1.0
 step = 0.01
 value = 1.0
@@ -116,20 +198,23 @@ unique_name_in_owner = true
 layout_mode = 2
 
 [node name="Label" type="Label" parent="VBoxContainer/MobsRow" unique_id=1425796571]
-custom_minimum_size = Vector2(300, 0)
+custom_minimum_size = Vector2(270, 0)
+propagate_maximum_size = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5176471, 0.9607843, 0.32941177, 1)
 theme_override_fonts/font = ExtResource("1_ss4i5")
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 24
 text = "громкость мобов"
 
 [node name="MobsSlider" type="HSlider" parent="VBoxContainer/MobsRow" unique_id=1500076489]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 20)
+propagate_maximum_size = true
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_styles/slider = SubResource("StyleBoxFlat_llnsp")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_ps4eb")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_1dj1p")
 max_value = 1.0
 step = 0.01
 value = 1.0

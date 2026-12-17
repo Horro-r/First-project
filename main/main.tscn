@@ -9,9 +9,17 @@
 [ext_resource type="PackedScene" uid="uid://5sgy0k2htp7b" path="res://player/player.tscn" id="6_fwcvl"]
 [ext_resource type="PackedScene" uid="uid://c313yjljcilds" path="res://user interface (UI)/SettingsMenu.tscn.tscn" id="8_67ri8"]
 [ext_resource type="FontFile" uid="uid://bwms67o8vnv40" path="res://assets/ShoptronicSP Basic.otf" id="8_fwcvl"]
-[ext_resource type="Texture2D" uid="uid://cfb257cd682sq" path="res://assets/icon_sttings_.png" id="8_grrlh"]
+[ext_resource type="Texture2D" uid="uid://cfb257cd682sq" path="res://assets/icon_settings_.png" id="8_grrlh"]
 [ext_resource type="PackedScene" uid="uid://bufes6qo27oq3" path="res://user interface (UI)/message_log.tscn" id="10_0i4oc"]
+[ext_resource type="Texture2D" uid="uid://d4gkqnryx3q13" path="res://assets/button.png" id="10_5xyti"]
+[ext_resource type="Texture2D" uid="uid://l2b76gafuymr" path="res://assets/menubackground.png" id="10_73k8k"]
+[ext_resource type="Texture2D" uid="uid://ccpcvoof64l60" path="res://assets/enchancementbackground.png" id="10_na0o7"]
+[ext_resource type="Texture2D" uid="uid://c18u7wqse853s" path="res://assets/enchancementnarrow.png" id="11_73k8k"]
 [ext_resource type="PackedScene" uid="uid://b56h1rykkj635" path="res://user interface (UI)/message_item.tscn" id="11_bsumw"]
+[ext_resource type="PackedScene" uid="uid://b0knja5eh88u8" path="res://objects/xp_gem.tscn" id="17_s758e"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5xyti"]
+load_path = "res://.godot/imported/button.png-c79155b6e84601a7c5a042250ad77b07.ctex"
 
 [node name="main" type="Node2D" unique_id=54135413]
 y_sort_enabled = true
@@ -31,7 +39,7 @@ wait_time = 2.0
 autostart = true
 
 [node name="Node2D" parent="." unique_id=1967625576 instance=ExtResource("6_fwcvl")]
-position = Vector2(335, 204)
+position = Vector2(326, 208)
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=987303590]
 process_mode = 3
@@ -72,14 +80,14 @@ grow_vertical = 2
 [node name="Label" type="Label" parent="UILayer/GameOverMenu/VBoxContainer" unique_id=714198553]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("8_fwcvl")
-theme_override_font_sizes/font_size = 27
-text = "ВЫ ПОГИБЛИ"
+theme_override_font_sizes/font_size = 47
+text = "ВЫ ПОГИБЛИ "
 
 [node name="Button" type="Button" parent="UILayer/GameOverMenu/VBoxContainer" unique_id=575873564]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.5219067, 0.96140283, 0.3357411, 1)
+theme_override_colors/font_color = Color(0.86506957, 0, 0.17533848, 1)
 theme_override_fonts/font = ExtResource("8_fwcvl")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 25
 text = "НАЧАТЬ ЗАНОВО"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="UILayer" unique_id=1547185967]
@@ -106,38 +114,77 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0.23921569, 0.12156863, 0.4509804)
 
+[node name="TextureRect" type="TextureRect" parent="UILayer/PauseMenu" unique_id=1811274606]
+layout_mode = 0
+offset_left = 119.0
+offset_top = -36.0
+offset_right = 215.0
+offset_bottom = 60.0
+scale = Vector2(4.29, 4.29)
+texture = ExtResource("10_73k8k")
+
+[node name="TextureRect2" type="TextureRect" parent="UILayer/PauseMenu" unique_id=1685859506]
+layout_mode = 0
+offset_left = 202.0
+offset_top = -7.000001
+offset_right = 298.00006
+offset_bottom = 89.0
+scale = Vector2(2.41, 2.41)
+texture = ExtResource("10_5xyti")
+
+[node name="TextureRect3" type="TextureRect" parent="UILayer/PauseMenu" unique_id=1140875196]
+layout_mode = 0
+offset_left = 202.0
+offset_top = 39.96
+offset_right = 298.00006
+offset_bottom = 135.96002
+scale = Vector2(2.41, 2.41)
+texture = SubResource("CompressedTexture2D_5xyti")
+
+[node name="TextureRect4" type="TextureRect" parent="UILayer/PauseMenu" unique_id=1817795435]
+layout_mode = 0
+offset_left = 202.0
+offset_top = 87.445
+offset_right = 298.00006
+offset_bottom = 183.445
+scale = Vector2(2.41, 2.41)
+texture = ExtResource("10_5xyti")
+
 [node name="continue" type="Button" parent="UILayer/PauseMenu" unique_id=195887608]
 layout_mode = 0
-offset_left = 245.0
-offset_top = 147.0
-offset_right = 390.0
-offset_bottom = 178.0
+offset_left = 232.0
+offset_top = 155.0
+offset_right = 408.0
+offset_bottom = 188.0
 theme_override_colors/font_color = Color(0.5219067, 0.96140283, 0.3357411, 1)
 theme_override_fonts/font = ExtResource("8_fwcvl")
 theme_override_font_sizes/font_size = 20
 text = "Продолжить"
+flat = true
 
 [node name="restart" type="Button" parent="UILayer/PauseMenu" unique_id=183596271]
 layout_mode = 0
-offset_left = 245.0
-offset_top = 109.0
-offset_right = 390.0
+offset_left = 246.0
+offset_top = 107.0
+offset_right = 390.99854
 offset_bottom = 140.0
-theme_override_colors/font_color = Color(0.5219067, 0.96140283, 0.3357411, 1)
+theme_override_colors/font_color = Color(0.52156866, 0.9607843, 0.3372549, 1)
 theme_override_fonts/font = ExtResource("8_fwcvl")
 theme_override_font_sizes/font_size = 20
 text = "Рестарт "
+flat = true
 
 [node name="quit" type="Button" parent="UILayer/PauseMenu" unique_id=695988847]
 layout_mode = 0
 offset_left = 245.0
-offset_top = 188.0
-offset_right = 390.0
-offset_bottom = 219.0
+offset_top = 202.0
+offset_right = 389.99854
+offset_bottom = 235.0
 theme_override_colors/font_color = Color(0.5219067, 0.96140283, 0.3357411, 1)
 theme_override_fonts/font = ExtResource("8_fwcvl")
 theme_override_font_sizes/font_size = 20
 text = "Выйти"
+flat = true
 
 [node name="SettingsButton" type="TextureButton" parent="UILayer/PauseMenu" unique_id=1995103206]
 layout_mode = 0
@@ -165,17 +212,54 @@ offset_right = 642.0
 offset_bottom = 364.0
 color = Color(0.23137255, 0.25490198, 0.6156863, 0.4862745)
 
+[node name="TextureRect" type="TextureRect" parent="UILayer/UpgradeMenu" unique_id=1362589128]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 19.999998
+offset_right = 206.0
+offset_bottom = 116.0
+scale = Vector2(3.81, 3.39)
+texture = ExtResource("10_na0o7")
+
 [node name="Label2" type="Label" parent="UILayer/UpgradeMenu" unique_id=1372115444]
 layout_mode = 0
-offset_left = 204.5
-offset_top = 33.865
-offset_right = 435.5
-offset_bottom = 55.865017
+offset_left = 190.5
+offset_top = 55.865
+offset_right = 463.5
+offset_bottom = 81.865005
 size_flags_horizontal = 4
 size_flags_vertical = 0
+theme_override_colors/font_color = Color(1, 0.84313726, 0, 1)
 theme_override_fonts/font = ExtResource("8_fwcvl")
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 26
 text = "Уровень повышен!"
+
+[node name="TextureRect2" type="TextureRect" parent="UILayer/UpgradeMenu" unique_id=698340016]
+layout_mode = 0
+offset_left = 61.999996
+offset_top = 34.999996
+offset_right = 158.0
+offset_bottom = 131.0
+scale = Vector2(2.94, 2.94)
+texture = ExtResource("11_73k8k")
+
+[node name="TextureRect3" type="TextureRect" parent="UILayer/UpgradeMenu" unique_id=656927617]
+layout_mode = 0
+offset_left = 179.64
+offset_top = 35.0
+offset_right = 275.64
+offset_bottom = 131.0
+scale = Vector2(2.94, 2.94)
+texture = ExtResource("11_73k8k")
+
+[node name="TextureRect4" type="TextureRect" parent="UILayer/UpgradeMenu" unique_id=1687642072]
+layout_mode = 0
+offset_left = 298.0
+offset_top = 34.999992
+offset_right = 394.0
+offset_bottom = 131.0
+scale = Vector2(2.94, 2.94)
+texture = ExtResource("11_73k8k")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UILayer/UpgradeMenu" unique_id=1914053760]
 layout_mode = 1
@@ -205,18 +289,33 @@ custom_minimum_size = Vector2(100, 200)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_colors/font_hover_color = Color(1, 0.84313726, 0, 1)
+theme_override_fonts/font = ExtResource("8_fwcvl")
+theme_override_font_sizes/font_size = 17
+flat = true
+autowrap_mode = 2
 
 [node name="card2" type="Button" parent="UILayer/UpgradeMenu/VBoxContainer/HBoxContainer" unique_id=30122244]
 custom_minimum_size = Vector2(100, 200)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_colors/font_hover_color = Color(1, 0.84313726, 0, 1)
+theme_override_fonts/font = ExtResource("8_fwcvl")
+theme_override_font_sizes/font_size = 17
+flat = true
+autowrap_mode = 2
 
 [node name="card3" type="Button" parent="UILayer/UpgradeMenu/VBoxContainer/HBoxContainer" unique_id=411297110]
 custom_minimum_size = Vector2(100, 200)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_colors/font_hover_color = Color(1, 0.84313726, 0, 1)
+theme_override_fonts/font = ExtResource("8_fwcvl")
+theme_override_font_sizes/font_size = 17
+flat = true
+autowrap_mode = 2
 
 [node name="SettingsMenu" parent="UILayer" unique_id=1945899117 instance=ExtResource("8_67ri8")]
 visible = false
@@ -226,6 +325,15 @@ message_scene = ExtResource("11_bsumw")
 
 [node name="Healthcandy" parent="." unique_id=778997031 instance=ExtResource("5_fwcvl")]
 position = Vector2(358, 208)
+
+[node name="Area2D" parent="." unique_id=1525469134 instance=ExtResource("17_s758e")]
+position = Vector2(348, 219)
+
+[node name="Area2D2" parent="." unique_id=1187498925 instance=ExtResource("17_s758e")]
+position = Vector2(339, 222)
+
+[node name="Area2D3" parent="." unique_id=1441357387 instance=ExtResource("17_s758e")]
+position = Vector2(347, 226)
 
 [connection signal="button_down" from="UILayer/GameOverMenu/VBoxContainer/Button" to="." method="_on_button_button_down"]
 [connection signal="pressed" from="UILayer/GameOverMenu/VBoxContainer/Button" to="." method="_on_button_pressed"]
