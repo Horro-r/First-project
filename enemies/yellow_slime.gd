@@ -5,6 +5,7 @@ extends CharacterBody2D
 @export var damage: int = 5 # Сколько урона наносит
 @export var max_hp: int = 2
 @export var xp_gem_scene: PackedScene
+@export var xp_reward: int = 10
 
 var player: Node2D
 var can_attack: bool = true # Переменная для КД
@@ -51,5 +52,6 @@ func take_damage():
 		if xp_gem_scene:
 			var gem = xp_gem_scene.instantiate()
 			gem.global_position = global_position
+			gem.xp_amount = xp_reward
 			get_tree().current_scene.call_deferred("add_child", gem)
 		call_deferred("queue_free")

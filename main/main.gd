@@ -115,13 +115,16 @@ func _on_settings_closed() -> void:
 
 # вызывается кристаллом
 func add_xp(amount: int):
+	print("Подобрано опыта: ", amount) 
 	current_xp += amount
-	if current_xp >= xp_to_next_level:
+	
+	while current_xp >= xp_to_next_level:
+		current_xp -= xp_to_next_level # излишек сохраняем!
 		level_up()
+
 
 func level_up():
 	level += 1
-	current_xp = 0
 	xp_to_next_level = int(xp_to_next_level * 1.5) # каждый уровень нужно в 1.5 раза больше опыта
 	$UILayer/MessageLog.add_message("Уровень повышен! Теперь уровень: " + str(level), Color.GOLD) 
 	show_upgrades()
